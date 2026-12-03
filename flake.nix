@@ -23,6 +23,9 @@
             tf2-ros
             tf2-tools
             rviz2
+            xacro
+            joint-state-publisher
+            robot-state-publisher
           ];
           packages = with pkgs; [
             colcon
