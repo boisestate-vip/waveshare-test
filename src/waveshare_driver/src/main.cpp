@@ -142,7 +142,7 @@ WaveshareDriver() : Node("waveshare_driver") {
   /* the device to connect to for interacting with the waveshare
    * PLEASE set this to a serial input, otherwise you could get
    * weird issues.                                             */
-  this->declare_parameter("waveshare_device","/dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_f8837f430001f0118fbcc1295c2a50c9-if00-port0");
+  this->declare_parameter("waveshare_device","/dev/ttyAMA0");
 
   /* the baud rate to communicate with the waveshare robot on */
   // https://www.waveshare.com/wiki/WAVE_ROVER#Issue_JSON_Commands_Using_GPIO_or_USB_Serial_Port
@@ -230,9 +230,21 @@ void periodic_publish() {
   write_values(last_lwh,last_rwh);
 }
 
+double clamp(double val, double min, double max) {
+  if (val > max) {
+    return max;
+  }
+  if (val < min) {
+    return min;
+  }
+  return val;
+}
+
 void write_values(double lwh, double rwh) {
   char buf[256];
   memset(buf,0,sizeof(char)*256);
+  lwh = clamp(lwh, -0.5, 0.5);
+  rwh = clamp(rwh, -0.5, 0.5);
   snprintf(buf,255,"{\"T\":1,\"L\":%.10f,\"R\":%.10f}\n",lwh,rwh);
   printf("sending message: %s",buf);
 

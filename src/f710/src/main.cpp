@@ -66,7 +66,7 @@ F710() : Node("f710") {
   this->declare_parameter("track_spacing", 1.0);
 
   /* the device to connect to the controller on */
-  this->declare_parameter("device","/dev/input/js0");
+  this->declare_parameter("device","/dev/hidraw0");
 
   /* whether to ask the user for the above paramters instead */
   this->declare_parameter("interactive", true);
