@@ -26,6 +26,9 @@
             xacro
             joint-state-publisher
             robot-state-publisher
+            rqt-graph
+            rqt-gui
+            rqt
           ];
           packages = with pkgs; [
             colcon
