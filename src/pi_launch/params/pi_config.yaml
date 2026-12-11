@@ -11,7 +11,7 @@
     # time to wait between collecting data in milliseconds 
     poll_delay: 10
     # the topic to publish the outgoing point cloud on
-    cloud_out: "akame/points"
+    cloud_out: "/points"
     # the frame_id to publish data under
     frame_id: "synexens_link"
     # the type of stream to set the lidar to. Note that the options
