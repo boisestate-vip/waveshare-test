@@ -1,0 +1,63 @@
+/waveshare_driver:
+  ros__parameters:
+    cmd_in: "/cmd_vel"
+    waveshare_device: "/dev/ttyAMA0"
+    waveshare_baud: 115200
+    wheel_radius: 0.037
+    vehicle_width: 0.076
+
+/synexens_lidar:
+  ros__parameters:
+    # time to wait between collecting data in milliseconds 
+    poll_delay: 10
+    # the topic to publish the outgoing point cloud on
+    cloud_out: "akame/points"
+    # the frame_id to publish data under
+    frame_id: "synexens_link"
+    # the type of stream to set the lidar to. Note that the options
+    # avaliabe for your sensor will print on initialization
+    stream_type: "depth"
+    # the resolution to set the depth camera to
+    resolution: "640_480"
+    # the resolution to set the color camera to
+    color_resolution: "320_240"
+
+/f710:
+  ros__parameters:
+    vel_out: "/cmd_vel"
+    max_vel: 0.5
+    track_spacing: 0.076
+    device: "/dev/hidraw0"
+    interactive: false
+    publish_rate: 0.05
+
+/pc_flatten:
+  ros__parameters:
+    cloud_out: "flattened"
+    cloud_in: "points"
+    scan_in: "scan"
+    lowpass: "synexens_link,35,0.025,"
+    inner_box: "synexens_link,0.60,"
+    frame_out: "map"
+    obs_threshold_low:  -10.0
+    obs_threshold_high:   0.2
+    obs_ceiling:   0.4
+    debug: true
+    debug_out: "/flattened_rejected"
+    debug_lowpass_out: "/lowpass_rejected"
+    debug_box_out: "/box_rejected"
+
+/simple_map:
+  ros__parameters:
+    map_out: "map"
+    map_publish_interval: 0.25
+    publish_map_frame: true
+    frame_publish_interval: 0.005
+    pos_in: "odom"
+    points_in: "flattened"
+    scan_in: "scan_flattend"
+    reset_in: "simple_map/reset"
+    map_resolution: 0.1
+    map_hit_weight: 40
+    map_miss_weight: 10
+    map_start_weight: 50
