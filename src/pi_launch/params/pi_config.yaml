@@ -6,7 +6,7 @@
     wheel_radius: 0.037
     vehicle_width: 0.076
 
-/synexens_lidar:
+/synexens_node:
   ros__parameters:
     # time to wait between collecting data in milliseconds 
     poll_delay: 10
